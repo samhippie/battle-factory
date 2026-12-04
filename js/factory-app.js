@@ -221,19 +221,37 @@ function Symbols(props){
 return preact.h(preact.Fragment,null,props.symbols.map(function(symbol){return(
 preact.h("span",{"class":"factory-symbol "+symbol,title:(symbol==='gold'?'Gold':'Silver')+" Symbol"},"\u25C6"));}
 ));
-}var
+}
 
 
-BattleFrame=function(_preact$Component){function BattleFrame(){return _preact$Component.apply(this,arguments)||this;}_inheritsLoose(BattleFrame,_preact$Component);var _proto=BattleFrame.prototype;_proto.
+var BATTLE_WIDTH=642;var
+
+
+
+
+
+BattleFrame=function(_preact$Component){function BattleFrame(){var _this;for(var _len=arguments.length,args=new Array(_len),_key=0;_key<_len;_key++){args[_key]=arguments[_key];}_this=_preact$Component.call.apply(_preact$Component,[this].concat(args))||this;_this.
+resizeObserver=null;return _this;}_inheritsLoose(BattleFrame,_preact$Component);var _proto=BattleFrame.prototype;_proto.
 shouldComponentUpdate=function shouldComponentUpdate(){
 return false;
 };_proto.
 componentDidMount=function componentDidMount(){
+var view=this.base.querySelector('.factory-battle-view');
+var fit=function(){
+var scale=Math.min(1,view.clientWidth/BATTLE_WIDTH);
+view.style.setProperty('--battle-scale',""+scale);
+};
+fit();
+this.resizeObserver=new ResizeObserver(fit);
+this.resizeObserver.observe(view);
 this.props.onMount(this.base);
+};_proto.
+componentWillUnmount=function componentWillUnmount(){var _this$resizeObserver;
+(_this$resizeObserver=this.resizeObserver)==null||_this$resizeObserver.disconnect();
 };_proto.
 render=function render(){
 return preact.h("div",{"class":"factory-battle-frame"},
-preact.h("div",{"class":"battle"}),
+preact.h("div",{"class":"factory-battle-view"},preact.h("div",{"class":"battle"})),
 preact.h("div",{"class":"battle-log"})
 );
 };return BattleFrame;}(preact.Component);var
@@ -265,8 +283,8 @@ FactoryApp=function(_preact$Component2){
 
 
 
-function FactoryApp(){var _document$getElementB;var _this;
-_this=_preact$Component2.call(this)||this;_this.worker=void 0;_this.player=readStorage(PLAYER_KEY,{name:'',avatar:'lucas'});_this.muted=readStorage(MUTE_KEY,false);_this.save=null;_this.info=null;_this.trainerStyle='';_this.error='';_this.busy=false;_this.battleSetup=null;_this.battle=null;_this.pendingChunks=[];_this.request=null;_this.choices=null;_this.battleResult=null;_this.battleError='';_this.battleCount=0;_this.
+function FactoryApp(){var _document$getElementB;var _this2;
+_this2=_preact$Component2.call(this)||this;_this2.worker=void 0;_this2.player=readStorage(PLAYER_KEY,{name:'',avatar:'lucas'});_this2.muted=readStorage(MUTE_KEY,false);_this2.save=null;_this2.info=null;_this2.trainerStyle='';_this2.error='';_this2.busy=false;_this2.battleSetup=null;_this2.battle=null;_this2.pendingChunks=[];_this2.request=null;_this2.choices=null;_this2.battleResult=null;_this2.battleError='';_this2.battleCount=0;_this2.
 
 
 
@@ -301,11 +319,11 @@ _this=_preact$Component2.call(this)||this;_this.worker=void 0;_this.player=readS
 
 
 toggleMute=function(){
-_this.muted=!_this.muted;
-writeStorage(MUTE_KEY,_this.muted);
-BattleSound.setMute(_this.muted);
-_this.forceUpdate();
-};_this.
+_this2.muted=!_this2.muted;
+writeStorage(MUTE_KEY,_this2.muted);
+BattleSound.setMute(_this2.muted);
+_this2.forceUpdate();
+};_this2.
 
 
 
@@ -351,22 +369,22 @@ _this.forceUpdate();
 
 
 attachBattle=function(frame){
-var setup=_this.battleSetup;
+var setup=_this2.battleSetup;
 var battle=new Battle({
 id:"battle-factory-"+setup.battleNumber,
 $frame:$(frame).find('.battle'),
 $logFrame:$(frame).find('.battle-log')
 });
-battle.setMute(_this.muted);
+battle.setMute(_this2.muted);
 var scene=battle.scene;
 scene.tooltips.listen(frame.parentElement);
-battle.subscribe(function(){return _this.forceUpdate();});
-_this.battle=battle;
-var chunks=_this.pendingChunks;
-_this.pendingChunks=[];for(var _i2=0;_i2<
-chunks.length;_i2++){var chunk=chunks[_i2];_this.receiveBattleChunk(chunk);}
-_this.forceUpdate();
-};_this.
+battle.subscribe(function(){return _this2.forceUpdate();});
+_this2.battle=battle;
+var chunks=_this2.pendingChunks;
+_this2.pendingChunks=[];for(var _i2=0;_i2<
+chunks.length;_i2++){var chunk=chunks[_i2];_this2.receiveBattleChunk(chunk);}
+_this2.forceUpdate();
+};_this2.
 
 
 
@@ -428,34 +446,34 @@ _this.forceUpdate();
 
 forfeit=function(){
 if(!confirm("Forfeit this battle? It ends your challenge."))return;
-_this.send({type:'forfeit'});
-};_this.
+_this2.send({type:'forfeit'});
+};_this2.
 
-closeBattle=function(){var _this$battle;
-(_this$battle=_this.battle)==null||_this$battle.destroy();
-_this.battle=null;
-_this.battleSetup=null;
-_this.request=null;
-_this.choices=null;
-_this.battleResult=null;
-_this.forceUpdate();
-};_this.
+closeBattle=function(){var _this2$battle;
+(_this2$battle=_this2.battle)==null||_this2$battle.destroy();
+_this2.battle=null;
+_this2.battleSetup=null;
+_this2.request=null;
+_this2.choices=null;
+_this2.battleResult=null;
+_this2.forceUpdate();
+};_this2.
 
-skipAnimation=function(){var _this$battle2;
-(_this$battle2=_this.battle)==null||_this$battle2.seekTurn(Infinity);
-};_this.
+skipAnimation=function(){var _this2$battle2;
+(_this2$battle2=_this2.battle)==null||_this2$battle2.seekTurn(Infinity);
+};_this2.
 
 toggleBoostedMove=function(e){
 var checkbox=e.currentTarget;
-var choices=_this.choices;
+var choices=_this2.choices;
 if(!choices)return;
 if(checkbox.name==='tera')choices.current.tera=checkbox.checked;
-_this.forceUpdate();
-};var workerURL=((_document$getElementB=document.getElementById('factory-worker'))==null?void 0:_document$getElementB.getAttribute('href'))||'js/factory-worker.js';_this.worker=new Worker(workerURL);_this.worker.onmessage=function(event){return _this.receive(event.data);};_this.worker.onerror=function(event){_this.error="The battle engine crashed: "+event.message+". Reload the page to continue.";_this.forceUpdate();};BattleSound.setMute(_this.muted);_this.send({type:'init',save:readStorage(SAVE_KEY,null),player:_this.playerForBattle()});return _this;}_inheritsLoose(FactoryApp,_preact$Component2);var _proto2=FactoryApp.prototype;_proto2.send=function send(request){this.worker.postMessage(request);};_proto2.action=function action(_action){if(this.busy)return;this.busy=true;this.error='';for(var _len=arguments.length,args=new Array(_len>1?_len-1:0),_key=1;_key<_len;_key++){args[_key-1]=arguments[_key];}this.send({type:'action',action:_action,args:args});};_proto2.playerForBattle=function playerForBattle(){return{name:this.player.name.trim()||'Player',avatar:this.player.avatar};};_proto2.setPlayer=function setPlayer(player){this.player=player;writeStorage(PLAYER_KEY,player);this.send({type:'setPlayer',player:this.playerForBattle()});this.forceUpdate();};_proto2.receive=function receive(response){switch(response.type){case'state':this.busy=false;this.save=response.save;this.info=response.info||null;this.trainerStyle=response.trainerStyle||'';this.error=response.error||'';writeStorage(SAVE_KEY,response.save);break;case'battleStart':this.battleSetup=response.setup;this.battle=null;this.pendingChunks=[];this.request=null;this.choices=null;this.battleResult=null;this.battleError='';this.battleCount++;break;case'battle':if(!this.battle){this.pendingChunks.push(response.chunk);return;}this.receiveBattleChunk(response.chunk);return;case'battleEnd':this.battleResult=response.won;this.request=null;this.choices=null;break;case'log':console.warn("[Battle Factory] "+response.message);return;}this.forceUpdate();};_proto2.receiveBattleChunk=function receiveBattleChunk(chunk){var battle=this.battle;var lines=[];var request=null;for(var _i4=0,_chunk$split2=chunk.split('\n');_i4<_chunk$split2.length;_i4++){var line=_chunk$split2[_i4];if(!line)continue;if(line.startsWith('|request|')){var json=line.slice(9);if(json)request=JSON.parse(json);}else if(line.startsWith('|error|')){this.battleError=line.slice(7).replace(/^\[[A-Za-z ]+\] /,'');if(this.request)this.choices=new BattleChoiceBuilder(this.request);}else{lines.push(line);}}if(lines.length)battle.addBatch(lines);if(request)this.receiveRequest(request);this.forceUpdate();};_proto2.receiveRequest=function receiveRequest(request){var battle=this.battle;BattleChoiceBuilder.fixRequest(request,battle);if(request.side){battle.myPokemon=request.side.pokemon;battle.setViewpoint(request.side.id);}this.request=request;this.choices=new BattleChoiceBuilder(request);this.battleError='';};_proto2.choose=function choose(choice){var choices=this.choices;if(!choices||!this.request)return;var error=choices.addChoices(choice);if(error){this.battleError=error;}else{this.battleError='';if(choices.isDone())this.send({type:'choose',choice:choices.toString()});}this.forceUpdate();};_proto2.cancelChoice=function cancelChoice(){var all=arguments.length>0&&arguments[0]!==undefined?arguments[0]:false;var choices=this.choices;if(!choices||!this.request)return;if(choices.isDone()||choices.isEmpty())this.send({type:'choose',choice:'undo'});this.choices=all?new BattleChoiceBuilder(this.request):choices.previous();this.battleError='';this.forceUpdate();};_proto2.
+_this2.forceUpdate();
+};var workerURL=((_document$getElementB=document.getElementById('factory-worker'))==null?void 0:_document$getElementB.getAttribute('href'))||'js/factory-worker.js';_this2.worker=new Worker(workerURL);_this2.worker.onmessage=function(event){return _this2.receive(event.data);};_this2.worker.onerror=function(event){_this2.error="The battle engine crashed: "+event.message+". Reload the page to continue.";_this2.forceUpdate();};BattleSound.setMute(_this2.muted);_this2.send({type:'init',save:readStorage(SAVE_KEY,null),player:_this2.playerForBattle()});return _this2;}_inheritsLoose(FactoryApp,_preact$Component2);var _proto2=FactoryApp.prototype;_proto2.send=function send(request){this.worker.postMessage(request);};_proto2.action=function action(_action){if(this.busy)return;this.busy=true;this.error='';for(var _len2=arguments.length,args=new Array(_len2>1?_len2-1:0),_key2=1;_key2<_len2;_key2++){args[_key2-1]=arguments[_key2];}this.send({type:'action',action:_action,args:args});};_proto2.playerForBattle=function playerForBattle(){return{name:this.player.name.trim()||'Player',avatar:this.player.avatar};};_proto2.setPlayer=function setPlayer(player){this.player=player;writeStorage(PLAYER_KEY,player);this.send({type:'setPlayer',player:this.playerForBattle()});this.forceUpdate();};_proto2.receive=function receive(response){switch(response.type){case'state':this.busy=false;this.save=response.save;this.info=response.info||null;this.trainerStyle=response.trainerStyle||'';this.error=response.error||'';writeStorage(SAVE_KEY,response.save);break;case'battleStart':this.battleSetup=response.setup;this.battle=null;this.pendingChunks=[];this.request=null;this.choices=null;this.battleResult=null;this.battleError='';this.battleCount++;break;case'battle':if(!this.battle){this.pendingChunks.push(response.chunk);return;}this.receiveBattleChunk(response.chunk);return;case'battleEnd':this.battleResult=response.won;this.request=null;this.choices=null;break;case'log':console.warn("[Battle Factory] "+response.message);return;}this.forceUpdate();};_proto2.receiveBattleChunk=function receiveBattleChunk(chunk){var battle=this.battle;var lines=[];var request=null;for(var _i4=0,_chunk$split2=chunk.split('\n');_i4<_chunk$split2.length;_i4++){var line=_chunk$split2[_i4];if(!line)continue;if(line.startsWith('|request|')){var json=line.slice(9);if(json)request=JSON.parse(json);}else if(line.startsWith('|error|')){this.battleError=line.slice(7).replace(/^\[[A-Za-z ]+\] /,'');if(this.request)this.choices=new BattleChoiceBuilder(this.request);}else{lines.push(line);}}if(lines.length)battle.addBatch(lines);if(request)this.receiveRequest(request);this.forceUpdate();};_proto2.receiveRequest=function receiveRequest(request){var battle=this.battle;BattleChoiceBuilder.fixRequest(request,battle);if(request.side){battle.myPokemon=request.side.pokemon;battle.setViewpoint(request.side.id);}this.request=request;this.choices=new BattleChoiceBuilder(request);this.battleError='';};_proto2.choose=function choose(choice){var choices=this.choices;if(!choices||!this.request)return;var error=choices.addChoices(choice);if(error){this.battleError=error;}else{this.battleError='';if(choices.isDone())this.send({type:'choose',choice:choices.toString()});}this.forceUpdate();};_proto2.cancelChoice=function cancelChoice(){var all=arguments.length>0&&arguments[0]!==undefined?arguments[0]:false;var choices=this.choices;if(!choices||!this.request)return;if(choices.isDone()||choices.isEmpty())this.send({type:'choose',choice:'undo'});this.choices=all?new BattleChoiceBuilder(this.request):choices.previous();this.battleError='';this.forceUpdate();};_proto2.
 
-componentWillUnmount=function componentWillUnmount(){var _this$battle3;
+componentWillUnmount=function componentWillUnmount(){var _this$battle;
 this.worker.terminate();
-(_this$battle3=this.battle)==null||_this$battle3.destroy();
+(_this$battle=this.battle)==null||_this$battle.destroy();
 };_proto2.
 
 
@@ -469,12 +487,12 @@ return preact.h("span",{dangerouslySetInnerHTML:{__html:BattleLog.parseLogMessag
 renderMoveButton=function renderMoveButton(props)
 
 
-{var _this2=this;
+{var _this3=this;
 var pp=props.moveData.maxpp?props.moveData.pp+"/"+props.moveData.maxpp:'—';
 return preact.h("button",{
 "class":"movebutton has-tooltip "+(props.moveData.disabled?'disabled':"type-"+props.type),
 "data-tooltip":props.tooltip,"aria-disabled":props.moveData.disabled,
-onClick:function(){return!props.moveData.disabled&&_this2.choose(props.choice);}},
+onClick:function(){return!props.moveData.disabled&&_this3.choose(props.choice);}},
 
 props.name,preact.h("br",null),
 preact.h("small",{"class":"type"},props.type," ",preact.h("span",{"class":"effectiveness-icon"},props.tags))," ",
@@ -485,9 +503,9 @@ preact.h("small",{"class":"pp"},pp),"\xA0"
 renderPokemonButton=function renderPokemonButton(props)
 
 
-{var _this3=this;
+{var _this4=this;
 var pokemon=props.pokemon;
-var onClick=function(){return!props.disabled&&props.choice&&_this3.choose(props.choice);};
+var onClick=function(){return!props.disabled&&props.choice&&_this4.choose(props.choice);};
 var className=(props.disabled?'disabled ':'')+"has-tooltip";
 var style=props.disabled==='fade'?'opacity: 0.5':'';
 if(!pokemon){
@@ -531,7 +549,7 @@ preact.h(TypeIcon,{type:canTerastallize})
 );
 };_proto2.
 
-renderMoves=function renderMoves(active,choices){var _this4=this;
+renderMoves=function renderMoves(active,choices){var _this5=this;
 var battle=this.battle;
 var pokemonIndex=choices.index();
 var serverPokemon=choices.request.side.pokemon[pokemonIndex];
@@ -541,7 +559,7 @@ var special=choices.moveSpecial(choices.current);
 return active.moves.map(function(moveData,i){
 var move=battle.dex.moves.get(moveData.name);
 var _tooltips$getMoveType=tooltips.getMoveTypeText(move,valueTracker),moveType=_tooltips$getMoveType[0],tags=_tooltips$getMoveType[1];
-return _this4.renderMoveButton({
+return _this5.renderMoveButton({
 name:move.name,
 choice:"move "+(i+1)+special,
 type:moveType,
@@ -552,7 +570,7 @@ moveData:moveData
 });
 };_proto2.
 
-renderMoveTargetControls=function renderMoveTargetControls(choices){var _choices$currentMove,_this5=this;
+renderMoveTargetControls=function renderMoveTargetControls(choices){var _choices$currentMove,_this6=this;
 var battle=this.battle;
 var moveTarget=(_choices$currentMove=choices.currentMove())==null?void 0:_choices$currentMove.target;
 var moveChoice=choices.stringChoice(choices.current);
@@ -568,7 +586,7 @@ disabled=true;
 if(Math.abs(userSlotCross-i)>1)disabled=true;
 }
 if((_pokemon=pokemon)!=null&&_pokemon.fainted)pokemon=null;
-return _this5.renderPokemonButton({
+return _this6.renderPokemonButton({
 pokemon:pokemon,
 choice:disabled?'':moveChoice+" +"+(i+1),
 disabled:disabled&&'fade',
@@ -585,7 +603,7 @@ if(Math.abs(userSlot-i)>1)disabled=true;
 }
 if(moveTarget!=='adjacentAllyOrSelf'&&userSlot===i)disabled=true;
 if((_pokemon2=pokemon)!=null&&_pokemon2.fainted)pokemon=null;
-return _this5.renderPokemonButton({
+return _this6.renderPokemonButton({
 pokemon:pokemon,
 choice:disabled?'':moveChoice+" -"+(i+1),
 disabled:disabled&&'fade',
@@ -597,7 +615,7 @@ tooltip:"activepokemon|0|"+i
 
 renderSwitchMenu=function renderSwitchMenu(
 request,choices)
-{var _choices$currentMoveR,_choices$currentMoveR2,_this6=this;var ignoreTrapping=arguments.length>2&&arguments[2]!==undefined?arguments[2]:false;
+{var _choices$currentMoveR,_choices$currentMoveR2,_this7=this;var ignoreTrapping=arguments.length>2&&arguments[2]!==undefined?arguments[2]:false;
 var numActive=choices.requestLength();
 var maybeTrapped=!ignoreTrapping&&((_choices$currentMoveR=choices.currentMoveRequest())==null?void 0:_choices$currentMoveR.maybeTrapped);
 var trapped=!ignoreTrapping&&!maybeTrapped&&((_choices$currentMoveR2=choices.currentMoveRequest())==null?void 0:_choices$currentMoveR2.trapped);
@@ -607,7 +625,7 @@ trapped&&preact.h("em",{"class":"movewarning"},this.uiText('cantSwitchTrapped'),
 request.side.pokemon.map(function(serverPokemon,i){
 var cantSwitch=trapped||i<numActive||choices.alreadySwitchingIn.includes(i+1)||
 serverPokemon.fainted;
-return _this6.renderPokemonButton({
+return _this7.renderPokemonButton({
 pokemon:serverPokemon,
 choice:"switch "+(i+1),
 disabled:cantSwitch,
@@ -617,13 +635,13 @@ tooltip:"switchpokemon|"+i
 );
 };_proto2.
 
-renderTeamList=function renderTeamList(){var _this7=this;
+renderTeamList=function renderTeamList(){var _this8=this;
 var request=this.request;
 if(!(request!=null&&request.side))return null;
 return preact.h("div",{"class":"switchcontrols"},
 preact.h("h3",{"class":"switchselect"},"Team"),
 preact.h("div",{"class":"switchmenu"},
-request.side.pokemon.map(function(serverPokemon,i){return _this7.renderPokemonButton({
+request.side.pokemon.map(function(serverPokemon,i){return _this8.renderPokemonButton({
 pokemon:serverPokemon,choice:'',disabled:true,tooltip:"switchpokemon|"+i
 });})
 )
@@ -631,12 +649,12 @@ pokemon:serverPokemon,choice:'',disabled:true,tooltip:"switchpokemon|"+i
 };_proto2.
 
 
-renderChosen=function renderChosen(request,choices){var _this8=this;
+renderChosen=function renderChosen(request,choices){var _this9=this;
 if(choices.isEmpty()||request.requestType!=='move'&&request.requestType!=='switch')return null;
 var battle=this.battle;
 var buf=[];
 if(!choices.isDone()||choices.choices.length>1){
-buf.push(preact.h("button",{"class":"button",onClick:function(){return _this8.cancelChoice();}},
+buf.push(preact.h("button",{"class":"button",onClick:function(){return _this9.cancelChoice();}},
 preact.h("i",{"class":"fa fa-chevron-left","aria-hidden":true})," Back"
 ),' ');
 }
@@ -679,7 +697,7 @@ buf.push(preact.h("br",null));
 return buf;
 };_proto2.
 
-renderBattleControls=function renderBattleControls(){var _this9=this;
+renderBattleControls=function renderBattleControls(){var _this0=this;
 var battle=this.battle;
 if(!battle)return null;
 var result=this.battleResult;
@@ -724,7 +742,7 @@ error,
 request.requestType!=='wait'&&this.renderChosen(request,choices),
 preact.h("em",null,this.uiText('waitingOpponent'))," ",
 request.requestType!=='wait'&&!choices.noCancel&&
-preact.h("button",{"class":"button",onClick:function(){return _this9.cancelChoice(true);}},"Cancel")
+preact.h("button",{"class":"button",onClick:function(){return _this0.cancelChoice(true);}},"Cancel")
 ),
 this.renderTeamList()
 );
@@ -780,7 +798,7 @@ this.renderSwitchMenu(request,choices,true)
 
 
 return preact.h("div",{"class":"whatdo"},
-preact.h("button",{"class":"button",onClick:function(){return _this9.choose('default');}},"Continue")
+preact.h("button",{"class":"button",onClick:function(){return _this0.choose('default');}},"Continue")
 );
 };_proto2.
 
@@ -818,7 +836,7 @@ run.symbolEarned&&preact.h("span",{"class":"factory-symbol "+run.symbolEarned},"
 );
 };_proto2.
 
-renderStart=function renderStart(){var _this0=this;
+renderStart=function renderStart(){var _this1=this;
 var save=this.save;
 var run=save.run;
 var player=this.player;
@@ -838,10 +856,10 @@ preact.h("p",null,"Rent Pok\xE9mon and see how many trainers you can beat in a r
 
 ),
 preact.h("p",{"class":"factory-start-buttons"},
-preact.h("button",{"class":"button factory-primary",onClick:function(){return _this0.action('start','singles');}},"Singles challenge"
+preact.h("button",{"class":"button factory-primary",onClick:function(){return _this1.action('start','singles');}},"Singles challenge"
 
 )," ",preact.h("small",null,"single battles with 3 rental Pok\xE9mon"),preact.h("br",null),
-preact.h("button",{"class":"button factory-primary",onClick:function(){return _this0.action('start','doubles');}},"Doubles challenge"
+preact.h("button",{"class":"button factory-primary",onClick:function(){return _this1.action('start','doubles');}},"Doubles challenge"
 
 )," ",preact.h("small",null,"double battles with 3 rental Pok\xE9mon: two lead, one waits in the back")
 ),
@@ -862,27 +880,27 @@ preact.h("h3",null,"You"),
 preact.h("p",null,
 preact.h("label",null,"Name: ",preact.h("input",{
 "class":"textbox",type:"text",maxLength:18,value:player.name,placeholder:"Player",
-onInput:function(e){return _this0.setPlayer(Object.assign({},player,{name:e.currentTarget.value}));}}
+onInput:function(e){return _this1.setPlayer(Object.assign({},player,{name:e.currentTarget.value}));}}
 ))
 ),
 preact.h("div",{"class":"factory-avatars"},
 PLAYER_AVATARS.map(function(avatar){return(
 preact.h("button",{
 "class":"factory-avatar"+(avatar===player.avatar?' cur':''),title:avatar,
-onClick:function(){return _this0.setPlayer(Object.assign({},player,{avatar:avatar}));}},
+onClick:function(){return _this1.setPlayer(Object.assign({},player,{avatar:avatar}));}},
 preact.h("img",{src:Dex.resolveAvatar(avatar),alt:avatar,width:"80",height:"80"})));}
 )
 )
 );
 };_proto2.
 
-renderRent=function renderRent(run,info){var _this1=this;
+renderRent=function renderRent(run,info){var _this10=this;
 var teamSize=info.teamSize,leads=info.leads;
 return preact.h("div",{"class":"factory-screen"},
 this.renderNotice(run),
 preact.h("p",null,"Choose ",
-preact.h("strong",null,teamSize)," rental Pok\xE9mon. The first ",leads===1?'one':'two'," you pick will lead (you can reorder them before battling)."
-
+preact.h("strong",null,teamSize)," rental Pok\xE9mon. They battle in the order you pick them, so the first ",
+leads===1?'one leads':'two lead',". The order can't be changed later."
 ),
 preact.h("div",{"class":"factory-sets"},
 run.rentals.map(function(set,i){
@@ -890,10 +908,10 @@ var pickIndex=run.picks.indexOf(i);
 var picked=pickIndex>=0;
 return preact.h(SetCard,{set:set,selected:picked,badge:picked?"#"+(pickIndex+1):''},
 picked?
-preact.h("button",{"class":"button",onClick:function(){return _this1.action('toggleRental',i);}},"Return"):
+preact.h("button",{"class":"button",onClick:function(){return _this10.action('toggleRental',i);}},"Return"):
 preact.h("button",{
 "class":"button",disabled:run.picks.length>=teamSize,
-onClick:function(){return _this1.action('toggleRental',i);}},
+onClick:function(){return _this10.action('toggleRental',i);}},
 "Rent")
 );
 })
@@ -901,7 +919,7 @@ onClick:function(){return _this1.action('toggleRental',i);}},
 preact.h("p",null,
 preact.h("button",{
 "class":"button factory-primary",disabled:run.picks.length!==teamSize,
-onClick:function(){return _this1.action('confirmTeam');}},
+onClick:function(){return _this10.action('confirmTeam');}},
 "Confirm team (",
 run.picks.length,"/",teamSize,")"
 )
@@ -909,12 +927,9 @@ run.picks.length,"/",teamSize,")"
 );
 };_proto2.
 
-renderPrep=function renderPrep(run,info){var _this10=this;
-var trainer=run.trainer;
-var leads=info.leads;
-return preact.h("div",{"class":"factory-screen"},
-this.renderNotice(run),
-preact.h("div",{"class":"factory-infobox factory-opponent"+(trainer.isHead?' head':'')},
+
+renderOpponent=function renderOpponent(trainer){
+return preact.h("div",{"class":"factory-infobox factory-opponent"+(trainer.isHead?' head':'')},
 preact.h("img",{src:Dex.resolveAvatar(trainer.avatar),alt:"",width:"80",height:"80"}),
 preact.h("div",null,
 trainer.isHead?
@@ -924,46 +939,51 @@ trainer.name.replace(/^Factory Head /,''),", has appeared!"
 preact.h(preact.Fragment,null,"Next opponent: ",preact.h("strong",null,trainer.name)),
 preact.h("br",null),this.trainerStyle
 )
-),
+);
+};_proto2.
+
+renderPrep=function renderPrep(run,info){var _this11=this;
+var trainer=run.trainer;
+var leads=info.leads;
+return preact.h("div",{"class":"factory-screen"},
+this.renderNotice(run),
+this.renderOpponent(trainer),
 preact.h("h3",null,"Your team"),
-leads>1&&preact.h("p",null,preact.h("small",null,"Your first two Pok\xE9mon lead. \"Make lead\" moves a Pok\xE9mon to the front.")),
 preact.h("div",{"class":"factory-sets"},
-run.team.map(function(set,i){return(
-preact.h(SetCard,{set:set,badge:i<leads?'Lead':''},
-i>0&&preact.h("button",{"class":"button",onClick:function(){return _this10.action('moveToLead',i);}},"Make lead")
-));}
-)
+run.team.map(function(set,i){return preact.h(SetCard,{set:set,badge:i<leads?'Lead':''});})
 ),
 preact.h("p",null,
-preact.h("button",{"class":"button factory-primary",onClick:function(){return _this10.action('startBattle');}},
+preact.h("button",{"class":"button factory-primary",onClick:function(){return _this11.action('startBattle');}},
 trainer.isHead?'Challenge the Factory Head!':'Battle!'
 )," ",
 preact.h("button",{
 "class":"button",onClick:function(){
-if(confirm("Give up this challenge? Your streak of "+run.wins+" will be recorded."))_this10.action('abandon');
+if(confirm("Give up this challenge? Your streak of "+run.wins+" will be recorded."))_this11.action('abandon');
 }},
 "Give up")
 )
 );
 };_proto2.
 
-renderSwap=function renderSwap(run){var _this11=this;
+renderSwap=function renderSwap(run,info){var _this12=this;
 var defeated=run.defeated;
+var leads=info.leads;
 var keeping=run.team.filter(function(_,i){return i!==run.swapOut;}).map(baseSpeciesID);
 return preact.h("div",{"class":"factory-screen"},
 this.renderNotice(run),
-preact.h("p",null,"You may trade one of your Pok\xE9mon for one of ",
-defeated.name,"'s. First pick the Pok\xE9mon to let go, then the one to take."
+run.trainer&&this.renderOpponent(run.trainer),
+preact.h("p",null,"Would you like to swap a Pok\xE9mon? You may trade one of yours for one of ",
+defeated.name,"'s: first pick the Pok\xE9mon to let go, then the one to take. The new Pok\xE9mon takes its place in your lineup."
 
 ),
 preact.h("h3",null,"Your team"),
 preact.h("div",{"class":"factory-sets"},
 run.team.map(function(set,i){
 var selected=run.swapOut===i;
-return preact.h(SetCard,{set:set,selected:selected,badge:selected?'Trading away':''},
+return preact.h(SetCard,{set:set,selected:selected,badge:selected?'Trading away':i<leads?'Lead':''},
 selected?
-preact.h("button",{"class":"button",onClick:function(){return _this11.action('selectSwapOut',null);}},"Keep"):
-preact.h("button",{"class":"button",onClick:function(){return _this11.action('selectSwapOut',i);}},"Trade away")
+preact.h("button",{"class":"button",onClick:function(){return _this12.action('selectSwapOut',null);}},"Keep"):
+preact.h("button",{"class":"button",onClick:function(){return _this12.action('selectSwapOut',i);}},"Trade away")
 );
 })
 ),
@@ -972,13 +992,13 @@ preact.h("div",{"class":"factory-sets"},
 defeated.team.map(function(set,i){
 var unavailable=run.swapOut===null||keeping.includes(baseSpeciesID(set));
 return preact.h(SetCard,{set:set,dim:unavailable},
-preact.h("button",{"class":"button",disabled:unavailable,onClick:function(){return _this11.action('takeFromDefeated',i);}},"Take"
+preact.h("button",{"class":"button",disabled:unavailable,onClick:function(){return _this12.action('takeFromDefeated',i);}},"Take"
 
 )
 );
 })
 ),
-preact.h("p",null,preact.h("button",{"class":"button factory-primary",onClick:function(){return _this11.action('keepTeam');}},"Keep my team"))
+preact.h("p",null,preact.h("button",{"class":"button factory-primary",onClick:function(){return _this12.action('keepTeam');}},"Keep my team"))
 );
 };_proto2.
 
@@ -1017,7 +1037,7 @@ screen=this.renderRent(run,info);
 }else if(run.phase==='prep'){
 screen=this.renderPrep(run,info);
 }else if(run.phase==='swap'){
-screen=this.renderSwap(run);
+screen=this.renderSwap(run,info);
 }else{
 
 screen=preact.h("p",{"class":"factory-loading"},"Starting the battle\u2026");
