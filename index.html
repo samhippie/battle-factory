@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+	The Battle Factory app. build-tools/update turns this into index.html, adding a cachebuster to
+	every local URL ending in `?`.
+-->
+<html><head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+	<title>Battle Factory</title>
+	<link rel="shortcut icon" href="favicon.ico?1f46df42" />
+	<link rel="stylesheet" href="style/font-awesome.css?95545b00" />
+	<link rel="stylesheet" href="style/battle.css?fa407cbf" />
+	<link rel="stylesheet" href="style/client2.css?91a7b79f" />
+	<link rel="stylesheet" href="style/factory.css?7a8502fd" />
+	<link rel="prefetch" href="js/factory-worker.js?734dcc1e" id="factory-worker" />
+</head><body>
+	<div id="factory-app"><p class="factory-loading">Loading the Battle Factory&hellip;</p></div>
+	<p class="factory-footer">
+		Built on Pok&eacute;mon Showdown.
+		Source code: <a href="https://github.com/samhippie/battle-factory-ps-client">app</a> (AGPLv3)
+		and <a href="https://github.com/samhippie/battle-factory-ps-server">simulator</a> (MIT).
+		Sprites, sounds and music from <a href="https://play.pokemonshowdown.com/">play.pokemonshowdown.com</a>.
+		Pok&eacute;mon is &copy; Nintendo, Game Freak and Creatures; this is an unofficial fan project.
+	</p>
+
+	<script>
+		window.exports = window;
+		var Config = {
+			version: '0',
+			whitelist: [],
+			bannedHosts: [],
+			customcolors: {},
+			routes: {
+				root: 'pokemonshowdown.com',
+				// sprites, sounds and music come from Showdown
+				client: 'play.pokemonshowdown.com',
+				dex: 'dex.pokemonshowdown.com',
+				replays: 'replay.pokemonshowdown.com',
+				users: 'pokemonshowdown.com/users',
+				teams: 'teams.pokemonshowdown.com',
+			},
+		};
+	</script>
+	<script src="js/lib/ps-polyfill.js?5decee0d"></script>
+	<script src="js/lib/preact.min.js?ab81f06a"></script>
+	<script src="js/lib/jquery-2.2.4.min.js?5afc54df"></script>
+	<script src="js/lib/html-css-sanitizer-minified.js?38f3f7d3"></script>
+	<script src="js/battle-sound.js?41dc8266"></script>
+	<script src="js/battledata.js?fecd47a2"></script>
+	<script>
+		// art from Showdown, whatever protocol this page is served over; effects from the local fx/ folder
+		Dex.resourcePrefix = 'https://play.pokemonshowdown.com/';
+		Dex.fxPrefix = 'fx/';
+	</script>
+	<script src="https://play.pokemonshowdown.com/data/pokedex-mini.js"></script>
+	<script src="https://play.pokemonshowdown.com/data/pokedex-mini-bw.js"></script>
+	<script src="data/graphics.js?d6ed0efb"></script>
+	<script src="data/pokedex.js?20ed6cc5"></script>
+	<script src="data/moves.js?6fa8bd95"></script>
+	<script src="data/items.js?ade4dcca"></script>
+	<script src="data/abilities.js?a3dfc7eb"></script>
+	<script src="data/typechart.js?fc1d5461"></script>
+	<script src="data/aliases.js?efabb9f4"></script>
+	<script src="js/battle-tooltips.js?ba30a657"></script>
+	<script src="js/battle.js?10aa9740"></script>
+	<script src="js/battle-choices.js?45b7ef17"></script>
+	<script src="js/factory-app.js?b83dda59"></script>
+</body></html>
