@@ -10,4 +10,4 @@ Source code:
 - App: https://github.com/samhippie/battle-factory-ps-client (AGPLv3)
 - Simulator: https://github.com/samhippie/battle-factory-ps-server (MIT)
 
-Built from app 4c4d9393 and simulator dd239e323.
+Built from app a82f9af3 and simulator 961edcdbb.

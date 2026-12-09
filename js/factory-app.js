@@ -130,6 +130,7 @@
 
 
 
+
 var SAVE_KEY='battleFactory.save';
 var PLAYER_KEY='battleFactory.player';
 var MUTE_KEY='battleFactory.mute';
